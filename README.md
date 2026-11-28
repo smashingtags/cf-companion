@@ -80,7 +80,7 @@ Note that records are created and updated, never deleted. Removing a container d
 **Skip it if:**
 
 - **A wildcard record covers you.** One proxied `*.example.com` CNAME to your host means new containers resolve with no per-container record. If every subdomain pointing at your server is fine, you don't need this.
-- **You use Cloudflare Tunnel with wildcard routing.** DNS for tunnel hostnames is already handled there.
+- **You use Cloudflare Tunnel with a wildcard route and a wildcard DNS record.** A wildcard ingress rule alone does not create DNS; you also need a wildcard CNAME pointing at the tunnel. With both in place, new hostnames resolve with no per-container records.
 - **You don't use Traefik.** CF Companion reads `Host()` rules from Traefik labels on Docker containers or Swarm services, or from the Traefik API (see `ENABLE_TRAEFIK_POLL`).
 
 ## Quick Start
