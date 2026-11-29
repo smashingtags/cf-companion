@@ -66,6 +66,23 @@ CF Companion watches Docker events. When a container starts with a Traefik `Host
 Container starts → Traefik label detected → Cloudflare CNAME created → Done
 ```
 
+## Do You Need This?
+
+**Use it if** you want a record per hostname rather than a blanket rule:
+
+- You don't want every possible subdomain resolving. Only hostnames that a container (or Traefik router) has declared get a record.
+- You manage several domains and want each hostname's record created in the domain it belongs to (`DOMAIN1`, `DOMAIN2`, ...).
+- You want different proxy settings per domain (for example `DOMAIN1_PROXIED=TRUE`, `DOMAIN2_PROXIED=FALSE`), or to exclude specific subdomains.
+- You want new deployments to get DNS without a trip to the Cloudflare dashboard.
+
+Note that records are created and updated, never deleted. Removing a container does not remove its DNS record.
+
+**Skip it if:**
+
+- **A wildcard record covers you.** One proxied `*.example.com` CNAME to your host means new containers resolve with no per-container record. If every subdomain pointing at your server is fine, you don't need this.
+- **You use Cloudflare Tunnel with a wildcard route and a wildcard DNS record.** A wildcard ingress rule alone does not create DNS; you also need a wildcard CNAME pointing at the tunnel. With both in place, new hostnames resolve with no per-container records.
+- **You don't use Traefik.** CF Companion reads `Host()` rules from Traefik labels on Docker containers or Swarm services, or from the Traefik API (see `ENABLE_TRAEFIK_POLL`).
+
 ## Quick Start
 
 ### Docker Compose (recommended)
