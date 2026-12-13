@@ -24,8 +24,9 @@ Run `pytest -q` before saying anything is done and paste the real output.
   edit an assertion or an expected value, and never delete or skip a test.
 - A new behavior gets a test in `tests/`. The module is loaded by path in
   `tests/conftest.py`, because its file name is not a legal module name.
-- Configuration is environment variables read at the top of the module. Keep the
-  defaults safe; `DRY_RUN` must never write a record.
+- Configuration is environment variables read at the top of the module. A setting that
+  can be a Docker secret is read through `get_secret_by_env` (it handles `_FILE`), not
+  straight from the environment. Keep the defaults safe; `DRY_RUN` must never write a record.
 - A record's type is not changed unless `ALLOW_RECORD_TYPE_CHANGE` says so.
 - The container runs as its non-root user; keep it that way.
 - Keep the README, `FAQ.md` and `docker-compose.yml` in step with any setting you add.
